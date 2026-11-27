@@ -1,2 +1,5 @@
-public class RiwayatPenyimpanan {
+
+public interface RiwayatPenyimpan {
+
+    void simpan(String baris);
 }

@@ -1,2 +1,7 @@
-public class Tunai {
+
+public interface MetodeBayar {
+
+    String nama();
+
+    int totalBayar(int totalBelanja);
 }
