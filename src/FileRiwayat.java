@@ -1,4 +1,3 @@
-
 public class FileRiwayat implements RiwayatPenyimpan {
 
     @Override

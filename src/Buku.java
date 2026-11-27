@@ -1,5 +1,5 @@
-
 public abstract class Buku {
+
     private String judul;
     private String penulis;
     private int harga;
@@ -22,12 +22,27 @@ public abstract class Buku {
         return harga;
     }
 
+    // Setiap jenis buku menentukan harga akhirnya sendiri
     public abstract int hargaAkhir();
 
+    // Setiap jenis buku memiliki keterangannya sendiri
     public abstract String keterangan();
 
+    // Mengubah angka menjadi format Rupiah
     protected static String formatRupiah(int angka) {
-        return String.format("Rp%,d", angka).replace(',', '.');
+        String s = String.valueOf(angka);
+        StringBuilder sb = new StringBuilder();
+        int hitung = 0;
+
+        for (int i = s.length() - 1; i >= 0; i--) {
+            if (hitung > 0 && hitung % 3 == 0) {
+                sb.append('.');
+            }
+
+            sb.append(s.charAt(i));
+            hitung++;
+        }
+
+        return "Rp" + sb.reverse().toString();
     }
 }
-
